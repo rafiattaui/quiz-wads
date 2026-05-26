@@ -80,6 +80,21 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     if (!existing) {
       return notFoundResponse("Todo not found");
     }
+
+    const session = await auth.api.getSession({
+      headers: _request.headers,
+    });
+
+    if (!session) {
+      return unauthorizedResponse();
+    }
+
+    console.log(session);
+
+    if (existing.userId !== session.user.id) {
+      return unauthorizedResponse();
+    }
+
     await prisma.todo.delete({ where: { id } });
     return NextResponse.json({ message: "Todo deleted" });
   } catch (error) {
