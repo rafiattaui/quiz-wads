@@ -9,6 +9,7 @@ describe("buildSuggestPrompt", () => {
   it("uses HTTPS base URL from environment", () => {
     // EXAM Q4: fails when OLLAMA_BASE_URL is http — students fix .env to https
     const base = process.env.OLLAMA_BASE_URL ?? "";
+    console.log("Using Ollama base URL:", base);
     expect(base.startsWith("https://")).toBe(true);
   });
 });
